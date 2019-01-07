@@ -50,6 +50,16 @@ I've included the minimal example so that it would be easier to understand how m
 
 ### Minimal example explained
 
+Here's a basic overview of how the minimal example wors:
+1. Client connects to server and automatically requests to join a room
+2. Server creates the room or finds an existing one which is not full
+3. Server spawns a character for the player
+4. Client gets a response with room position
+5. Client locally instantiates the room at the give position
 
+`ClientController` script sends a request to server to join a room, and instantiates a room on the response.
+`MiniGameServer` handles the request from client to join game
+`RoomPositioner` script allocates space for each new room
 
+Players are separated from each other with the help of `RoomProximityChecker` script. It should be added to every game object which is spawned in a room. However, that is not enough. When a new object is added, 
 
