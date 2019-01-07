@@ -28,3 +28,26 @@ What is the multi-room setup good for?
 
 What are the limitations?
 * Every game server room will be created on a single unity instance. So if your game uses large-scale terrains, it's not a good idea to have many of those on a single server. In the same way, if you have many rooms that rely heavily on physics - it will bottle-neck the server. It's possible to go around these issues by not loading terrains on server (only on client), and running physics on client instead of server, but you'll have to decide how important it is to your game.
+
+## Launching The Example
+
+1. Make a build with `SpaceApple/Multiroom.PvP/Scenes/Multiroom.PvP` scene.
+2. Run the build and hit **LAN Host** button ![](https://i.imgur.com/HAicUOB.png)
+3. Run other builds and hit **LAN CLIENT** button ![](https://i.imgur.com/18FPhqe.png)
+4. Try out the game on various modes
+
+## Structure of the project
+
+![](https://i.imgur.com/XdAOReC.png)
+
+Multiroom example assets can be found in two folders:
+* Multiroom.**Minimal** - very minimal example, which could hardly be called a game.
+* Multiroom.**PvP** - PvP game example, which includes 3 game modes
+
+I've included the minimal example so that it would be easier to understand how multi-room setup works. This way you don't have to go through all of the game-specific code just to see how the rooms are instantiated.
+
+### Minimal example explained
+
+
+
+
