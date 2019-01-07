@@ -1,6 +1,8 @@
 # Multiroom Example
 
-If you think there's something missing in documentation or if there are topics you want me to cover in more detail, please let me know and I'll update it :wink:
+ℹ️  If you think there's something missing in documentation or if there are topics you want me to cover in more detail, please let me know and I'll update it - your feedback helps me to improve this document :)
+
+ℹ️ If you're unfamiliar with Easy Packets, it's probably a good idea to take a quick look at it's documentation.
 
 ## What is this?
 
@@ -89,8 +91,26 @@ In PvP scene, there are 3 different room examples:
 
 Each room object has 3 main scripts:
 * GameRoom - handles general room-related stuff (Rebuilding observers, adding / removing players / trigerring events)
-* [...]Server - handles server-side room logic, extends `ServerRoomController`
-* [...]Client - handles client-side room logic, extends `ClientRoomController`
+* [...]Server - handles server-side room logic, extends `PvpServerRoomController`
+* [...]Client - handles client-side room logic, extends `PvpClientRoomController`
 
+### What happens on client
 
+[...]Client scripts have basic functionality which is triggered on client, when client instantiates a room. It's used to move camera to the room and to hide/display various UI elements on client.
+
+When a room is instantiated on client, [...]Client.OnInstantiated() is called. In case of one vs one game -  `OneVsOneRoomClient.OnInstantiated()` will be called.
+
+### What happens on server
+
+Server-side script extends `PvpServerRoomController`, which contains methods that are rausable in all of the modes. For example, `SpawnPlayer` method is here so that we don't need to rewrite it in all of the other modes.
+
+When a room is created on server, `PvpServerRoomController.OnRoomCreated` is called. It subscribes to basic events, and triggers appropriate methods:
+* `OnPlayerAdded`
+* `OnPlayerRemoved` 
+* `OnObjectDestroyed` 
+
+You can see how each mode is implemented in scripts:
+* `OneVsOneRoomServer`
+* `RoyaleRoomServer`
+* `DeathmatchRoomServer`
 
