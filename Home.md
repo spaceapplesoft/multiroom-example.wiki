@@ -54,6 +54,8 @@ I've included the minimal example so that it would be easier to understand how m
 
 Scene for minimal examle: `SpaceApple/Multiroom.Minimal/Scenes/Multiroom.Minimal`
 
+You'll find descriptions of various methods and classes in code comments.
+
 In minimal example, players are only allowed to walk around. Too keep the example simplified, rooms are not destroyed when players leave.
 
 Here's a basic overview of how the minimal example works:
@@ -73,4 +75,22 @@ Players are separated from each other with the help of `RoomProximityChecker` sc
 
 Most of the client code is contained in the `PvpUi` script.
 Most of the server code is contained in the `PvpGameServer` script. 
+
+This example works a lot like the Minimal example, but it does a bit more "stuff" to make the game more interactive and to show you how various things can be achieved.
+
+Here's a basic flow of events:
+1. Client clicks on "One vs One" and sends a request to join or create a OneVsOne room (`PvpUi.OnOneOnOneClick` is called)
+2. `PvpGameServer` script handles the request in the `HandleJoinOneVsOne` method. It either creates a new room or finds an existing one which is not full.
+3. Player is added to the room, and gets response with room position and room id
+4. Player uses that response to instantiate the room  (`PvpUi.CreateRoomFromResponse` method)
+
+In PvP scene, there are 3 different room examples:
+![](https://i.imgur.com/YtqfPcw.png)
+
+Each room object has 3 main scripts:
+* GameRoom - handles general room-related stuff (Rebuilding observers, adding / removing players / trigerring events)
+* [...]Server - handles server-side room logic, extends `ServerRoomController`
+* [...]Client - handles client-side room logic, extends `ClientRoomController`
+
+
 
