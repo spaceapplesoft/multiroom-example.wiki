@@ -36,6 +36,8 @@ What are the limitations?
 3. Run other builds and hit **LAN CLIENT** button ![](https://i.imgur.com/18FPhqe.png)
 4. Try out the game on various modes
 
+Controls: **WASD** - movement, press/release **spacebar** to shoot.
+
 ## Structure of the project
 
 ![](https://i.imgur.com/XdAOReC.png)
