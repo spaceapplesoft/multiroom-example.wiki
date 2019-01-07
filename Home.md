@@ -30,8 +30,8 @@ What is the multi-room setup good for?
 * Arena-type PvP games
 * One vs One games
 
-What are the limitations?
-* Every game server room will be created on a single unity instance. So if your game uses large-scale terrains, it's not a good idea to have many of those on a single server. In the same way, if you have many rooms that rely heavily on physics - it will bottle-neck the server. It's possible to go around these issues by not loading terrains on server (only on client), and running physics on client instead of server, but you'll have to decide how important it is to your game.
+### What are the limitations?
+Every game server room will be created on a single unity instance. So if your game uses large-scale terrains, it's not a good idea to have many of those on a single server. In the same way, if you have many rooms that rely heavily on physics - it will bottle-neck the server. It's possible to go around these issues by not loading terrains on server (only on client), and running physics on client instead of server, but you'll have to decide how important it is to your game.
 
 ## Launching The Example
 
