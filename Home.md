@@ -1,4 +1,4 @@
-# Multiroom Example
+# Multiroom PvP example
 
 ℹ️  If you think there's something missing in documentation or if there are topics you want me to cover in more detail, please let me know and I'll update it - your feedback helps me to improve this document :)
 
@@ -6,15 +6,11 @@
 
 ## What is this?
 
-Multiroom Example is a Unity asset which serves as an example on how to use UNET to create multiple game rooms in a single UNET server. It's not meant to be a complete project, but more like a learning resource to get you inspired or help you increase your knowledge of networking with UNET.
+Multiroom PvP is a Unity asset which serves as an example on how to use UNET to create multiple game rooms in a single UNET server. It's not meant to be a complete project, but more like a learning resource to get you inspired or help you increase your knowledge of networking with UNET. For this reason, it was decided not to add a bunch of fancy effects and game modes, and just focus on the core functionality.
 
 What's included in the package?
-* [Easy Packets](https://assetstore.unity.com/packages/tools/network/easy-unet-packets-109191) asset - it makes working with UNET more convenient
-* Simple PvP game with:
-  * Deathmatch mode (with room's browser)
-  * One Vs One mode
-  * Last survivor (royale) mode
-* Performance test
+* Simple PvP game 
+* [Easy Packets](https://assetstore.unity.com/packages/tools/network/easy-unet-packets-109191) asset - to make working with UNET more convenient
 
 ## Why Multi-room setup?
 
@@ -27,10 +23,10 @@ What about growth? If any of my games manage to reach 500 concurrent users, I ca
 It makes development faster and easier because you don't have to worry about master servers and synchronization between different servers. It's very optimal for small games because there's no overhead of running multiple unity instances, and overall, for a hobbyist or an indie developer, it's a lot more pleasurable to work with.
 
 What is the multi-room setup good for?
-* Arena-type PvP games (up to 10 players per room)
+* Arena-type PvP games (or what's frequently refered to "IO" (I'll probably burn in hell for this) games)
 * One vs One games
 
-### What are the limitations?
+### What are the limitations of this approach?
 
 Every game server room will be created on a single unity instance. So if your game uses large-scale terrains, it's not a good idea to have many of those on a single server. In the same way, if you have many rooms that rely heavily on physics - it will bottle-neck the server. It's possible to go around these issues by not loading terrains on server (only on client), and running physics on client instead of server, but you'll have to decide how important it is to your game.
 
