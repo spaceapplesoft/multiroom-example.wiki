@@ -2,7 +2,7 @@
 
 ℹ️  If you think there's something missing in documentation or if there are topics you want me to cover in more detail, please let me know and I'll update it - your feedback helps me to improve this document :)
 
-ℹ️ If you're unfamiliar with Easy Packets, it's probably a good idea to take a quick look at its documentation.
+ℹ️ If you're unfamiliar with Easy Packets, it's probably a good idea to take a quick look at its documentation. You'll find it in `SpaceApple` directory
 
 ## What is this?
 
