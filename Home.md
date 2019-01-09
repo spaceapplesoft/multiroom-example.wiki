@@ -14,13 +14,8 @@ What's included in the package?
 
 ## Why Multi-room setup?
 
-The main reason why I use the multi-room setup on my games is to keep initial costs of maintenance (hosting) as small as possible.
-
-As a hobbyist, I don't want to spend hundreds of dollars on server hosting and hundreds of hours on development. What I want is to spend a few days on a game prototype, and host it as cheaply as possible (~5$ a month). If my game is simple and doesn't rely heavily on physics, with this setup, I can have up to **500 concurrent** players on a **5$/month** VPS. 
-
-What about growth? If any of my games manage to reach 500 concurrent users, I can upgrade the VPS to 10$/month plan. If I'd somehow reach 1000 concurrent users, it wouldn't be difficult to open new region-based servers. And with 1k+ concurrent users, it wouldn't be a problem to afford better servers.
-
-It makes development faster and easier because you don't have to worry about master servers and synchronization between different servers. It's very optimal for small games because there's no overhead of running multiple unity instances, and overall, for a hobbyist or an indie developer, it's a lot more pleasurable to work with.
+If a game room is small, it might make more sense to have multiple game rooms in a single server. Take, for example, a small 1 vs 1 game. A small Unity game consumes about a 100 MB of RAM. You could only run 10 instances (rooms) in a 1 GB RAM server, which is wasteful and only allows 20 players to play concurrently. If all of your rooms are on one unity instance, you no longer have the overhead of Unity, and can run hundreds of game rooms. With this example, I've tested 200 players constantly running, and here are the stats:
+[200 players, 26% CPU, 184 MB RAM on a 5$/month VPS.] 
 
 What is the multi-room setup good for?
 * Arena-type PvP games (or what's frequently refered to "IO" (I'll probably burn in hell for this) games)
@@ -28,7 +23,7 @@ What is the multi-room setup good for?
 
 ### What are the limitations of this approach?
 
-Every game server room will be created on a single unity instance. So if your game uses large-scale terrains, it's not a good idea to have many of those on a single server. In the same way, if you have many rooms that rely heavily on physics - it will bottle-neck the server. It's possible to go around these issues by not loading terrains on server (only on client), and running physics on client instead of server, but you'll have to decide how important it is to your game.
+Ask yourself a question - does it make sense to copy the room multiple times in one server? Will it break something? (navmesh, terrain and etc.) For example, if terrain is large, it wouldn't make sense to multiply it in the server. If your game relies on having AI (bots), can you make sure that your navmesh implementation works on duplicate rooms? 
 
 ## Launching The Example
 
@@ -66,6 +61,4 @@ Yes. There are many ways to do it. The most straightforward approach would be to
 
 Yes. You could copy the `PvpModeController`, make changes and add it to another template, or replace it in the main room template.
 
-Or you could do write your own controller from scratch. Check out the `PvpModeController` to see how some of the events are handled and how the game is started. It's possible to make all types of game modes.
-
-
+Or you could write your own controller from scratch. Check out the `PvpModeController` to see how some of the events are handled and how the game is started. With a little bit of work, it's possible to make all types of game modes.
