@@ -6,7 +6,9 @@
 
 ## What is this?
 
-Multiroom PvP is a Unity asset which serves as an example on how to use UNET to create multiple game rooms in a single UNET server. It's not meant to be a complete project, but more like a learning resource to get you inspired or help you increase your knowledge of networking with UNET. For this reason, it was decided not to add a bunch of fancy effects and game modes, and just focus on the core functionality.
+:fire: **Warning: After UNET was deprecated, this asset has been rewritten to use Mirror networking. Mirror networking is now necessary to run this**:  https://assetstore.unity.com/packages/tools/network/mirror-129321
+
+Multiroom PvP is a Unity asset which serves as an example on how to use Mirror Networking to create multiple game rooms in a single Mirror server. It's not meant to be a complete project, but more like a learning resource to get you inspired or help you increase your knowledge of networking with Mirror/UNET. For this reason, it was decided not to add a bunch of fancy effects and game modes, and just focus on the core functionality.
 
 What's included in the package?
 * Simple PvP game 
@@ -27,6 +29,7 @@ Ask yourself a question - does it make sense to copy the room multiple times in 
 
 ## Launching The Example
 
+1. Import Mirror (https://assetstore.unity.com/packages/tools/network/mirror-129321)
 1. Make a build with `SpaceApple/Multiroom.PvP/Scenes/Multiroom.PvP` scene.
 2. Run the build and hit **LAN Host** button ![](https://i.imgur.com/HAicUOB.png)
 3. Run other builds and hit **LAN CLIENT** button ![](https://i.imgur.com/18FPhqe.png)
