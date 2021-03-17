@@ -52,9 +52,11 @@ As most of the multiplayer games, this example consists of two main parts: serve
 3. Client retrieves the position of the room where he should be playing, and also instantiates a copy of the room at the same position. This way, both client and server has a room created at the same position, so their versions of the game and colliders match.
 4. When client instantiates a room, it sends a notification to server, to let it know that client is ready to play (this is useful in case you need to load more stuff in the room and it takes a bit longer)
 
-Players are separated from each other by the `RoomProximityChecker` checker, so every object that you spawn in the room needs to have this script attached.
+**Area of interest** management happens with two scripts:
+1. `RoomInterestManagement`- contains the logic for rebuilding observers list
+2. `RoomObject` - this should be added to all the networked objects in the room. It allows to store current room on an object. It notifies the room when an object is spawned and is destroyed, so that room can keep a live list of spawned objects.
 
-⚠️ When an object (with NetworkBehaviour) is spawned, it should set the `RoomProximityChecker.CurrentRoom` as soon as possible. You'll see that in `PvpModeController.SpawnPlayer` method it is invoked right after instantiating the player. 
+⚠️ When an object (with NetworkBehaviour) is spawned, it should set the `RoomObject.CurrentRoom` as soon as possible. You'll see that in `PvpModeController.SpawnPlayer` method it is invoked right after instantiating the player. 
 
 ## Is it possible to have multiple room templates?
 
